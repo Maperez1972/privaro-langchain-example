@@ -1,53 +1,121 @@
-# Privaro + LangChain Example
+# Privaro + LangChain
 
-A runnable example showing how to use **Privaro** as a privacy layer before sending data from a LangChain workflow to OpenAI.
+![python](https://img.shields.io/badge/python-3.10+-blue)
+![langchain](https://img.shields.io/badge/langchain-compatible-purple)
+![license](https://img.shields.io/badge/license-MIT-green)
 
-## What this demo shows
+**Run LangChain with real data — without exposing PII to LLMs.**
 
-1. A user input containing PII is sent to Privaro
-2. Privaro returns a sanitized version with tokens
-3. LangChain sends the sanitized content to OpenAI
-4. The model responds using placeholders
-5. The final answer is optionally revealed through Privaro
+---
 
-## Files
+## 🚀 What this is
 
-- `app.py` — runnable example
-- `.env.example` — environment variables
-- `requirements.txt` — Python dependencies
+This example shows how to integrate **Privaro** as a **privacy layer** in a LangChain pipeline.
 
-## Setup
+👉 Before any data reaches the model, it is:
+
+- detected (PII)
+- tokenized
+- controlled
+- auditable
+
+---
+
+## 🧩 Architecture
+
+```
+User Input
+   ↓
+Privaro (detect + tokenize)
+   ↓
+LangChain
+   ↓
+OpenAI / Claude
+   ↓
+Privaro (optional reveal)
+```
+
+---
+
+## 🔥 Why Privaro
+
+### ❌ Without Privaro
+
+- Raw personal data sent to LLMs
+- No control over data exposure
+- No audit trail
+
+### ✅ With Privaro
+
+- PII never reaches the model
+- Data minimization by design
+- Full traceability per interaction
+
+---
+
+## ⚡ Quickstart
 
 ```bash
+git clone https://github.com/YOUR_REPO/privaro-langchain-example
+cd privaro-langchain-example
+
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 ```
 
-## Run
+Run:
 
 ```bash
 python app.py
 ```
 
-## Required env vars
+---
 
-```env
-OPENAI_API_KEY=
-PRIVARO_API_KEY=
-PRIVARO_PIPELINE_ID=
-PRIVARO_BASE_URL=https://privaro-proxy-production.up.railway.app
-OPENAI_MODEL=gpt-4o-mini
+## 🔍 Example
+
+### Input
+
+```
+My name is John Doe and my IBAN is ES76...
 ```
 
-## Architecture
+### Protected
 
-```text
-User Input -> Privaro Protect -> LangChain -> OpenAI -> Privaro Reveal
+```
+My name is [NM-0001] and my IBAN is [BK-0001]
 ```
 
-## Notes
+---
 
-- This example uses direct HTTP calls to Privaro so it works even if the exact SDK API evolves.
-- You can replace the simple chain with an agent, retriever, or tool-calling flow.
+## 🤖 Use with Agents
+
+- LangChain Agents
+- Tools
+- RAG pipelines
+- Multi-step workflows
+
+---
+
+## 🧠 Who is this for
+
+- AI engineers building production pipelines
+- Teams working with sensitive data
+- Enterprises needing GDPR alignment
+
+---
+
+## 🔗 Related
+
+- Proxy → https://github.com/Maperez1972/privaro-proxy
+- JS SDK → https://github.com/Maperez1972/privaro-sdk-js
+- Python SDK → https://github.com/Maperez1972/privaro-sdk-python
+
+---
+
+## 🧭 Final Thought
+
+LangChain gives you orchestration.
+
+Privaro gives you **control**.
