@@ -56,7 +56,7 @@ Privaro (optional reveal)
 ## ⚡ Quickstart
 
 ```bash
-git clone https://github.com/YOUR_REPO/privaro-langchain-example
+git clone https://github.com/Maperez1972/privaro-langchain-example
 cd privaro-langchain-example
 
 python -m venv .venv
